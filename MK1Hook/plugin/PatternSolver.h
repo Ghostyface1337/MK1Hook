@@ -30,6 +30,8 @@ enum EPatternID {
 	PATID_USkeletalMeshComponent_GetBoneMatrix,
 	PATID_USkeletalMeshComponent_GetBoneName,
 
+	PATID_StaticLoadObject,
+
 	PATID_FName_FNameChar,
 	PATID_FName_FName,
 	PATID_FName_ToString,
