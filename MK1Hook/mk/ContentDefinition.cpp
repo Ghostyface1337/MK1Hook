@@ -69,13 +69,13 @@ void ContentDefinition_LoadHook(ContentDefinition* chr)
 			wchar_t wszDefinitionSwap_Swap[1024];
 			swprintf(wszDefinitionSwap_Swap, 1024, L"%S", TheMenu->szDefinitionSwap_Swap);
 
-			if(UObject* skin = StaticLoadObject(nullptr, nullptr, wszDefinitionSwap_Swap))
+			if(UObject* skin = StaticLoadObjectInternal(nullptr, nullptr, wszDefinitionSwap_Swap))
 			{
 				FName newSkin(TheMenu->szDefinitionSwap_Swap, FNAME_Add, 1);
 				chr->skins.Get(0).path = newSkin;
 			}
 			else
-				eLog::Message("MK1Hook::Error()", "Unable to do content definition swap as the provided skin: %s is not valid!", TheMenu->szDefinitionSwap_Swap);
+				eLog::Message("MK1Hook::Error()", "Unable to do skin definition swap as the provided skin: %s is not valid!", TheMenu->szDefinitionSwap_Swap);
 		}
 	}
 	if (TheMenu->m_bDefinitionExtraSwap)
@@ -98,13 +98,13 @@ void ContentDefinition_LoadHook(ContentDefinition* chr)
 			wchar_t wszDefinitionExtraSwap_Swap[1024];
 			swprintf(wszDefinitionExtraSwap_Swap, 1024, L"%S", TheMenu->szDefinitionExtraSwap_Swap);
 
-			if(UObject* skin = StaticLoadObject(nullptr, nullptr, wszDefinitionExtraSwap_Swap))
+			if(UObject* skin = StaticLoadObjectInternal(nullptr, nullptr, wszDefinitionExtraSwap_Swap))
 			{
 				FName newSkin(TheMenu->szDefinitionExtraSwap_Swap, FNAME_Add, 1);
 				chr->skins.Get(0).path = newSkin;
 			}
 			else
-				eLog::Message("MK1Hook::Error()", "Unable to do content definition swap as the provided skin: %s is not valid!", TheMenu->szDefinitionSwap_Swap);
+				eLog::Message("MK1Hook::Error()", "Unable to do skin definition swap as the provided skin: %s is not valid!", TheMenu->szDefinitionSwap_Swap);
 		}
 	}
 }

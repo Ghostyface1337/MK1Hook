@@ -24,4 +24,4 @@ public:
 
 };
 
-UObject* StaticLoadObject(UClass* Class, UObject* InOuter, const wchar_t* Name, const wchar_t* Filename = nullptr, unsigned int LoadFlags = 0, void* Sandbox = nullptr, bool bAllowObjectReconciliation = true, const void* InstancingContext = nullptr);
+UObject* StaticLoadObjectInternal(UClass* Class, UObject* InOuter, const wchar_t* Name, const wchar_t* Filename = nullptr, unsigned int LoadFlags = 0, void* Sandbox = nullptr, bool bAllowObjectReconciliation = true, const void* InstancingContext = nullptr);
