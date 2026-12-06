@@ -27,6 +27,13 @@ int (*MK12HOOKSDK::CreateHook)(LPVOID, LPVOID, LPVOID*) = nullptr;
 void (*MK12HOOKSDK::PushNotif)(int, const char*) = nullptr;
 const char* (*MK12HOOKSDK::GetVersion)() = nullptr;
 
+void* (*MK12HOOKSDK::GHOSTY::ImGui_GetCurrentContext)(void) = nullptr;
+void (*MK12HOOKSDK::GHOSTY::ImGui_GetAllocatorFunctions)(void*, void*, void**) = nullptr;
+void (*MK12HOOKSDK::GHOSTY::ImGui_SameLine)(float, float) = nullptr;
+bool (*MK12HOOKSDK::GHOSTY::ImGui_SliderInt)(const char*, int*, int, int, const char*, int) = nullptr;
+bool (*MK12HOOKSDK::GHOSTY::ImGui_SliderFloat)(const char*, float*, float, float, const char*, int) = nullptr;
+bool MK12HOOKSDK::GHOSTY::ms_bFunctionsFound = true;
+
 void MK12HOOKSDK::Initialize()
 {
 	HMODULE hook = GetModuleHandleW(L"mk1hook.asi");
@@ -183,9 +190,50 @@ void MK12HOOKSDK::Initialize()
 		ms_bIsInitialized = false;
 		return;
 	}
+
+	// Additional functions
+	GHOSTY::ImGui_GetCurrentContext = (void*(*)())GetProcAddress(hook, "MK12HOOK_GHOSTY_ImGui_GetCurrentContext");
+	if(!GHOSTY::ImGui_GetCurrentContext)
+	{
+		GHOSTY::ms_bFunctionsFound = false;
+		return;
+	}
+
+	GHOSTY::ImGui_GetAllocatorFunctions = (void(*)(void*, void*, void**))GetProcAddress(hook, "MK12HOOK_GHOSTY_ImGui_GetAllocatorFunctions");
+	if (!GHOSTY::ImGui_GetAllocatorFunctions)
+	{
+		GHOSTY::ms_bFunctionsFound = false;
+		return;
+	}	
+
+	GHOSTY::ImGui_SameLine = (void(*)(float, float))GetProcAddress(hook, "MK12HOOK_GHOSTY_ImGui_SameLine");
+	if (!GHOSTY::ImGui_SameLine)
+	{
+		GHOSTY::ms_bFunctionsFound = false;
+		return;
+	}
+
+	GHOSTY::ImGui_SliderInt = (bool(*)(const char*, int*, int, int, const char*, int))GetProcAddress(hook, "MK12HOOK_GHOSTY_ImGui_SliderInt");
+	if (!GHOSTY::ImGui_SliderInt)
+	{
+		GHOSTY::ms_bFunctionsFound = false;
+		return;
+	}
+
+	GHOSTY::ImGui_SliderFloat = (bool(*)(const char*, float*, float, float, const char*, int))GetProcAddress(hook, "MK12HOOK_GHOSTY_ImGui_SliderFloat");
+	if (!GHOSTY::ImGui_SliderFloat)
+	{
+		GHOSTY::ms_bFunctionsFound = false;
+		return;
+	}
 }
 
 bool MK12HOOKSDK::IsOK()
 {
 	return ms_bIsInitialized;
+}
+
+bool MK12HOOKSDK::GHOSTY::ExtraFunctionsFound()
+{
+	return ms_bFunctionsFound;
 }

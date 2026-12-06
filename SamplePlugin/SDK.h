@@ -39,6 +39,19 @@ public:
 	static void (*PushNotif)(int, const char*);
 	static const char* (*GetVersion)();
 
+	struct GHOSTY
+	{
+		// Additional functions
+		static void* (*ImGui_GetCurrentContext)(void);
+		static void (*ImGui_GetAllocatorFunctions)(void*, void*, void**);
+		static void (*ImGui_SameLine)(float, float);
+		static bool (*ImGui_SliderInt)(const char*, int*, int, int, const char*, int);
+		static bool (*ImGui_SliderFloat)(const char*, float*, float, float, const char*, int);
+
+		static bool ms_bFunctionsFound;
+		static bool ExtraFunctionsFound();
+	};
+
 	static bool ms_bIsInitialized;
 	static void Initialize();
 	static bool IsOK();

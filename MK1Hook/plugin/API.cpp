@@ -114,3 +114,27 @@ const char* MK12HOOK_GetVersion()
     return MK12HOOK_VERSION;
 }
 
+void* MK12HOOK_GHOSTY_ImGui_GetCurrentContext()
+{
+    return ImGui::GetCurrentContext();
+}
+
+void MK12HOOK_GHOSTY_ImGui_GetAllocatorFunctions(void* p_alloc_func, void* p_free_func, void** p_user_data)
+{
+    return ImGui::GetAllocatorFunctions((ImGuiMemAllocFunc*)p_alloc_func, (ImGuiMemFreeFunc*)p_free_func, p_user_data);
+}
+
+void MK12HOOK_GHOSTY_ImGui_SameLine(float offset_from_start_x, float spacing)
+{
+    ImGui::SameLine(offset_from_start_x, spacing);
+}
+
+bool MK12HOOK_GHOSTY_ImGui_SliderInt(const char* label, int* value, int v_min, int v_max, const char* format, int flags)
+{
+    return ImGui::SliderInt(label, value, v_min, v_max, format, flags);
+}
+
+bool MK12HOOK_GHOSTY_ImGui_SliderFloat(const char* label, float* value, float v_min, float v_max, const char* format, int flags)
+{
+    return ImGui::SliderFloat(label, value, v_min, v_max, format, flags);
+}

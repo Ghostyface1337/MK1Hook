@@ -23,4 +23,10 @@ extern "C"  {
 	__declspec(dllexport) int MK12HOOK_CreateHook(LPVOID, LPVOID, LPVOID*);
 	__declspec(dllexport) void MK12HOOK_PushNotif(int time, const char* text);
 	__declspec(dllexport) const char* MK12HOOK_GetVersion();
+
+	__declspec(dllexport) void* MK12HOOK_GHOSTY_ImGui_GetCurrentContext();
+	__declspec(dllexport) void MK12HOOK_GHOSTY_ImGui_GetAllocatorFunctions(void* p_alloc_func, void* p_free_func, void** p_user_data);
+	__declspec(dllexport) void MK12HOOK_GHOSTY_ImGui_SameLine(float offset_from_start_x, float spacing);
+	__declspec(dllexport) bool MK12HOOK_GHOSTY_ImGui_SliderInt(const char* label, int* value, int v_min, int v_max, const char* format, int flags);
+	__declspec(dllexport) bool MK12HOOK_GHOSTY_ImGui_SliderFloat(const char* label, float* value, float v_min, float v_max, const char* format, int flags);
 }
